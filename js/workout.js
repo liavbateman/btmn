@@ -551,7 +551,14 @@ function viewSettings() {
         <input type="password" data-f="apikey" value="${esc(getApiKey())}" placeholder="sk-ant-…" autocomplete="off" dir="ltr">
       </label>
       <p class="muted small" style="margin-bottom:0">${L('אופציונלי, בתשלום לפי שימוש. עם מפתח, האפליקציה קוראת דוחות הרכב גוף מתמונה ומביאה המלצות ישירות מ-Claude בלי העתק-הדבק. זה נפרד מהמנוי ל-Claude ומחויב לפי שימוש (כמה סנטים לדוח). המפתח נשמר רק בטלפון הזה ולא נכלל בקובץ הגיבוי.', 'Valfritt, betalas per användning. Med en nyckel läser appen kroppssammansättningsrapporter från en bild och hämtar råd direkt från Claude utan att kopiera och klistra in. Det är separat från Claude-prenumerationen och debiteras per användning (några ören per rapport). Nyckeln sparas bara på den här telefonen och ingår inte i säkerhetskopian.')}</p>
-    </div>`;
+    </div>
+    <p class="muted small" dir="ltr" style="text-align:center;opacity:.6">${appMode()}</p>`;
+}
+
+// How the app is running, for checking the iPhone home-screen install: app (standalone) or browser, and the address.
+function appMode() {
+  const app = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  return `${app ? 'app' : 'browser'} · ${esc(location.host + location.pathname + location.search)} · sw ${navigator.serviceWorker?.controller ? 'on' : 'off'}`;
 }
 
 function viewEditor() {
